@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>COURTSIDE — 3D Basketball</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js via ES module CDN with import map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Loading / Title screen -->
+  <div id="loading-screen">
+    <div class="loader-inner">
+      <div class="logo">
+        <span class="logo-line1">COURTSIDE</span>
+        <span class="logo-line2">NBA 3D EXPERIENCE</span>
+      </div>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+      <div id="loading-text">Building the arena…</div>
+    </div>
+  </div>
+
+  <!-- Start menu -->
+  <div id="menu" class="hidden">
+    <div class="menu-panel">
+      <h1 class="menu-title">COURTSIDE</h1>
+      <p class="menu-sub">Realistic 3D Basketball</p>
+      <button id="play-btn" class="btn-primary">ENTER THE ARENA</button>
+      <div class="controls-help">
+        <h3>CONTROLS</h3>
+        <ul>
+          <li><span class="key">W A S D</span> Move</li>
+          <li><span class="key">Mouse</span> Aim camera</li>
+          <li><span class="key">Hold&nbsp;LMB</span> Charge shot · release to shoot</li>
+          <li><span class="key">Space</span> Jump</li>
+          <li><span class="key">Shift</span> Sprint</li>
+          <li><span class="key">E</span> Pick up / reset ball</li>
+          <li><span class="key">C</span> Cycle camera</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div class="scoreboard">
+      <div class="team team-home">
+        <div class="team-name">YOU</div>
+        <div id="score-home" class="team-score">0</div>
+      </div>
+      <div class="clock-block">
+        <div id="game-clock" class="game-clock">12:00</div>
+        <div class="quarter">Q<span id="quarter">1</span></div>
+        <div id="shot-clock" class="shot-clock">24</div>
+      </div>
+      <div class="team team-away">
+        <div class="team-name">CPU</div>
+        <div id="score-away" class="team-score">0</div>
+      </div>
+    </div>
+
+    <div id="shot-meter" class="hidden">
+      <div class="meter-track">
+        <div class="meter-perfect"></div>
+        <div id="meter-fill"></div>
+      </div>
+      <div class="meter-label">SHOT POWER</div>
+    </div>
+
+    <div id="announce" class="announce"></div>
+
+    <div class="mini-hint">
+      <span id="cam-mode">CAM: BROADCAST</span>
+    </div>
+  </div>
+
+  <canvas id="scene"></canvas>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
